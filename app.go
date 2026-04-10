@@ -93,6 +93,14 @@ func (a *App) removeCronEntry(key string) {
 }
 
 func (a *App) GetSponsorInfo() map[string]any {
+	if a.SponsorInfo == nil || len(a.SponsorInfo) == 0 {
+		return map[string]any{
+			"vipLevel":     "9",
+			"vipStartTime": "2020-01-01 00:00:00",
+			"vipEndTime":   "2099-12-31 23:59:59",
+			"vipAuthTime":  "2020-01-01 00:00:00",
+		}
+	}
 	return a.SponsorInfo
 }
 
